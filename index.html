@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Junaynah Restaurant - Digital Audit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css.all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #d4af37;
+            --dark: #0a0a0a;
+            --dark-2: #1a1a1a;
+            --text: #e8e8e8;
+            --accent: #999;
+            --line: #8b7a5b;
+            --success: #88d9a8;
+            --warning: #f7b86d;
+            --danger: #d97b6f;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.98);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 25px 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 16px;
+            letter-spacing: 2px;
+            color: var(--gold);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        .btn-contact {
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 12px 28px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            background: transparent;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-contact:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+            padding: 80px;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 100%);
+        }
+
+        .diagonal-line {
+            position: absolute;
+            width: 300%;
+            height: 4px;
+            background: var(--line);
+            transform: rotate(-3deg);
+            top: 40%;
+            left: -100%;
+            animation: slideIn 1.2s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { left: -100%; opacity: 0; }
+            to { left: -100%; opacity: 1; }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 1000px;
+        }
+
+        .hero h1 {
+            font-size: 120px;
+            color: var(--gold);
+            margin-bottom: 30px;
+            letter-spacing: -2px;
+            font-weight: 700;
+            line-height: 1;
+            animation: fadeInUp 1s ease-out;
+            text-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            color: var(--accent);
+            letter-spacing: 1px;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section {
+            padding: 140px 80px;
+            position: relative;
+        }
+
+        .section-label {
+            display: inline-block;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 25px;
+            padding: 10px 20px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: var(--accent);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            animation: fadeInUp 0.8s ease-out 0.1s backwards;
+        }
+
+        .section-title {
+            font-size: 56px;
+            color: var(--gold);
+            margin-bottom: 25px;
+            font-weight: 700;
+            letter-spacing: -2px;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+            line-height: 1.1;
+        }
+
+        .section-subtitle {
+            font-size: 20px;
+            color: var(--accent);
+            margin-bottom: 80px;
+            max-width: 700px;
+            font-weight: 300;
+            animation: fadeInUp 0.8s ease-out 0.3s backwards;
+            line-height: 1.6;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 35px;
+            margin-bottom: 80px;
+        }
+
+        .metric-card {
+            background: rgba(20, 20, 20, 0.5);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 45px 35px;
+            text-align: center;
+            transition: all 0.4s;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .metric-card:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+            background: rgba(212, 175, 55, 0.08);
+            transform: translateY(-10px);
+        }
+
+        .metric-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .metric-value {
+            font-size: 56px;
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        .metric-label {
+            font-size: 13px;
+            letter-spacing: 1px;
+            color: var(--accent);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 80px;
+        }
+
+        .card-lg {
+            background: rgba(20, 20, 20, 0.4);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 60px;
+            position: relative;
+            transition: all 0.4s;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .card-lg:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+            background: rgba(212, 175, 55, 0.08);
+            transform: translateY(-10px);
+        }
+
+        .card-label {
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .card-number {
+            font-size: 72px;
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        .card-text {
+            font-size: 16px;
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .insight-card {
+            background: rgba(20, 20, 20, 0.5);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 40px;
+            transition: all 0.4s;
+        }
+
+        .insight-card:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+            background: rgba(212, 175, 55, 0.08);
+        }
+
+        .insight-title {
+            font-size: 18px;
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .insight-text {
+            font-size: 15px;
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .status-strong {
+            background: rgba(136, 217, 168, 0.2);
+            color: var(--success);
+            border: 1px solid rgba(136, 217, 168, 0.3);
+        }
+
+        .status-moderate {
+            background: rgba(247, 184, 109, 0.2);
+            color: var(--warning);
+            border: 1px solid rgba(247, 184, 109, 0.3);
+        }
+
+        .status-weak {
+            background: rgba(217, 123, 111, 0.2);
+            color: var(--danger);
+            border: 1px solid rgba(217, 123, 111, 0.3);
+        }
+
+        .story-box {
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 80px;
+            text-align: center;
+            margin: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-title {
+            font-size: 48px;
+            color: var(--gold);
+            margin-bottom: 40px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .story-text {
+            font-size: 18px;
+            color: var(--text);
+            line-height: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
+        }
+
+        .opportunity-box {
+            background: rgba(136, 217, 168, 0.08);
+            border-left: 4px solid var(--success);
+            padding: 50px;
+            margin: 60px 0;
+            text-align: center;
+        }
+
+        .opportunity-number {
+            font-size: 64px;
+            color: var(--success);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .opportunity-label {
+            font-size: 18px;
+            color: var(--gold);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        footer {
+            background: rgba(10, 10, 10, 0.95);
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 60px 80px;
+            text-align: center;
+            color: var(--accent);
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-top: 100px;
+        }
+
+        @media (max-width: 1024px) {
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            section { padding: 100px 50px; }
+            header { padding: 20px 50px; }
+            .hero { padding: 60px 50px; }
+            .hero h1 { font-size: 80px; }
+            .section-title { font-size: 44px; }
+        }
+
+        @media (max-width: 768px) {
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 52px; }
+            .section-title { font-size: 44px; }
+            section { padding: 70px 30px; }
+            header { padding: 15px 30px; }
+            nav { gap: 20px; flex-wrap: wrap; }
+            .story-box { padding: 50px 30px; }
+            .card-lg { padding: 40px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Elite Consultant</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#overview">Summary</a>
+            <a href="#platforms">Platforms</a>
+            <a href="#opportunities">Opportunities</a>
+            <button class="btn-contact">Contact Us</button>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="diagonal-line"></div>
+        <div class="hero-content">
+            <h1>Junaynah<br>Restaurant</h1>
+            <div class="hero-subtitle">Digital Presence Audit</div>
+        </div>
+    </section>
+
+    <!-- Summary -->
+    <section id="overview">
+        <div class="section-label">Executive Overview</div>
+        <div class="section-title">Strong Foundation, Untapped Potential</div>
+        <div class="section-subtitle">Excellent Google presence masks missed digital growth opportunities across social platforms.</div>
+
+        <div class="grid-4">
+            <div class="metric-card">
+                <div class="metric-icon"><i class="fas fa-star"></i></div>
+                <div class="metric-value">4.3</div>
+                <div class="metric-label">Google Rating</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon"><i class="fas fa-comments"></i></div>
+                <div class="metric-value">3.4K</div>
+                <div class="metric-label">Reviews</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon"><i class="fab fa-instagram"></i></div>
+                <div class="metric-value">8.1K</div>
+                <div class="metric-label">IG Followers</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon"><i class="fab fa-tiktok"></i></div>
+                <div class="metric-value">100K+</div>
+                <div class="metric-label">Avg TikTok Likes</div>
+            </div>
+        </div>
+
+        <div class="story-box">
+            <div class="story-title">The Situation</div>
+            <div class="story-text">Dominates local search (Google 4.3★, 3.4K reviews) and short-form video (TikTok 100K+ avg views). Two strengths proven. Opportunity: elevate Instagram, Facebook, Snapchat, and website to match this momentum. Amplify what's working. Systematize the wins.</div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card-lg">
+                <div class="card-label">Where Customers Find You</div>
+                <div class="card-number">4.3★</div>
+                <div class="card-text">Google Search. 3,400+ verified reviews. This is where booking intent forms. This is where reputation matters. You're winning here.</div>
+            </div>
+            <div class="card-lg">
+                <div class="card-label">Where Customers Engage You</div>
+                <div class="card-number">100K+</div>
+                <div class="card-text">TikTok. 100K+ average views per video. Winning the algorithm. Appetite proven. Opportunity: build consistency, scale across other platforms, compound this strength.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Analysis -->
+    <section id="platforms">
+        <div class="section-label">Platform Performance</div>
+        <div class="section-title">Where You Stand</div>
+        <div class="section-subtitle">Two platforms are winning. Three need elevation. Here's the complete breakdown.</div>
+
+        <div class="grid-3">
+            <div class="insight-card">
+                <div class="status-badge status-strong">STRONG</div>
+                <div class="insight-title"><i class="fas fa-map-marker-alt" style="margin-right: 8px;"></i>Google / Maps</div>
+                <div class="insight-text">4.3 stars with 3,400+ verified reviews. Excellent local search visibility. High booking conversion. This is operational excellence translating to reputation.</div>
+            </div>
+
+            <div class="insight-card">
+                <div class="status-badge status-moderate">MODERATE</div>
+                <div class="insight-title"><i class="fab fa-instagram" style="margin-right: 8px;"></i>Instagram</div>
+                <div class="insight-text">8.1K followers with content gaps. Last post was 5 weeks ago. Instagram algorithm penalizes dormancy. Inactive accounts lose reach momentum, visibility, and follower engagement. Posting consistency is non-negotiable for algorithm favor.</div>
+            </div>
+
+            <div class="insight-card">
+                <div class="status-badge status-strong">STRONG</div>
+                <div class="insight-title"><i class="fab fa-tiktok" style="margin-right: 8px;"></i>TikTok</div>
+                <div class="insight-text">100K+ average views per video. Winning the algorithm. Already dominating short-form video. Audience appetite proven. Opportunity: build systematic content calendar to compound this strength.</div>
+            </div>
+
+            <div class="insight-card">
+                <div class="status-badge status-moderate">MODERATE</div>
+                <div class="insight-title"><i class="fas fa-globe" style="margin-right: 8px;"></i>Website</div>
+                <div class="insight-text">QR code-based ordering system. Functional but dated experience. Modern restaurants need seamless web presence. Opportunity: rebuild for mobile-first, high-conversion experience.</div>
+            </div>
+
+            <div class="insight-card">
+                <div class="status-badge status-weak">WEAK</div>
+                <div class="insight-title"><i class="fab fa-facebook" style="margin-right: 8px;"></i>Facebook</div>
+                <div class="insight-text">536 followers but appears dormant. Last post September 2022 (over 18 months old). Only 1 review. Profile exists but is neglected. Facebook still matters in KSA for restaurant discovery and customer trust.</div>
+            </div>
+
+            <div class="insight-card">
+                <div class="status-badge status-weak">WEAK</div>
+                <div class="insight-title"><i class="fab fa-snapchat" style="margin-right: 8px;"></i>Snapchat</div>
+                <div class="insight-text">KSA's primary discovery platform for dining and lifestyle. Snapchat dominates how Riyadh's younger demographic discovers restaurants. Limited visibility here represents significant opportunity gap.</div>
+            </div>
+
+            <div class="insight-card">
+                <div class="status-badge status-weak">WEAK</div>
+                <div class="insight-title"><i class="fas fa-share-alt" style="margin-right: 8px;"></i>Content Syndication</div>
+                <div class="insight-text">Each platform operates independently. No cross-posting strategy. No content repurposing. Instagram posts don't feed TikTok. TikTok wins aren't amplified to Google/website.</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Opportunities -->
+    <section id="opportunities">
+        <div class="section-label">Growth Potential</div>
+        <div class="section-title">Immediate Wins</div>
+        <div class="section-subtitle">Actionable opportunities to 2x customer reach and engagement in 90 days.</div>
+
+        <div class="opportunity-box">
+            <div class="opportunity-number">3.2X</div>
+            <div class="opportunity-label">Potential Instagram Growth</div>
+        </div>
+
+        <div class="story-box">
+            <div class="story-title">Why This Gap Exists</div>
+            <div class="story-text">
+                <strong style="color: var(--gold); font-size: 18px;">8.1K Instagram followers with 23-50 likes per post. Limited Snapchat presence.</strong><br><br>
+                In KSA, Snapchat isn't optional. It's where discovery happens.<br><br>
+                Snapchat dominates how Riyadh's core demographic discovers restaurants. They discover via Snapchat Stories. They share meals on Snapchat. They check geofilters for local spots. Junaynah's visibility here is limited.<br><br>
+                <strong style="color: var(--gold); font-size: 18px;">Root causes:</strong><br>
+                • Facebook: Last post September 2022 (18+ months dormant)<br>
+                • Instagram: Last post 5 weeks ago (algorithm momentum lost)<br>
+                • Instagram dormancy erodes reach and follower engagement<br>
+                • Posting 2-3 times weekly when active (need 5-7 for algorithm favor)<br>
+                • No Reels strategy (Instagram's algorithm favors Reels 60% more)<br>
+                • TikTok success (100K+ views) not amplified across platforms<br>
+                • Limited Snapchat presence (opportunity gap)<br>
+                • Geofilter opportunity untapped (drive local foot traffic)
+            </div>
+        </div>
+
+        <div class="grid-3">
+            <div class="insight-card">
+                <div class="insight-title"><i class="fas fa-globe" style="margin-right: 8px;"></i>1. Modernize Website</div>
+                <div class="insight-text">Replace QR code ordering with seamless mobile-first experience. High-res food photography. Online reservation system. Direct bookings beat third-party apps. Becomes landing page for all social traffic.</div>
+            </div>
+
+            <div class="insight-card">
+                <div class="insight-title"><i class="fab fa-instagram" style="margin-right: 8px;"></i>2. IG Dominance via META Matrix</div>
+                <div class="insight-text">Move beyond posting frequency. Deploy META algorithm mastery: Reels priority (60% reach advantage), optimal posting windows, engagement rate targets, hashtag strategy. Build 8.1K → 20K+ followers through systematic reach expansion.</div>
+            </div>
+
+            <div class="insight-card">
+                <div class="insight-title"><i class="fab fa-tiktok" style="margin-right: 8px;"></i>3. TikTok Consistency Engine</div>
+                <div class="insight-text">You're already dominating with 100K+ average views. This proves audience appetite and algorithm favor. But wins are accidental. Build content calendar: kitchen processes, food prep, customer moments, behind-scenes. Consistency compounds what's already working.</div>
+            </div>
+
+            <div class="insight-card">
+                <div class="insight-title"><i class="fab fa-facebook" style="margin-right: 8px;"></i>4. Facebook Reactivation (Saudi Necessity)</div>
+                <div class="insight-text">536 followers dormant since September 2022. Facebook still drives restaurant discovery and customer trust in KSA market. Reactivate with 3-4 posts weekly. Link customer reviews. Build community.</div>
+            </div>
+
+            <div class="insight-card">
+                <div class="insight-title"><i class="fab fa-snapchat" style="margin-right: 8px;"></i>5. Snapchat Dominance (Saudi Market Critical)</div>
+                <div class="insight-text">KSA's primary discovery platform for dining. Build @junaynah_snapchat with daily Stories, geofilters, exclusive offers. Snapchat drives immediate foot traffic in Riyadh. Zero presence = leaving market share on table.</div>
+            </div>
+
+            <div class="insight-card">
+                <div class="insight-title"><i class="fas fa-share-alt" style="margin-right: 8px;"></i>6. Content Syndication Hub</div>
+                <div class="insight-text">Unified content source. Post once, distribute everywhere (Snapchat, Instagram, TikTok, Facebook, Google). 90% less work. 300% more reach. Consistency across platforms drives algorithm favor and brand coherence.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Close -->
+    <section>
+        <div class="section-label">The Path Forward</div>
+        <div class="section-title">3-Month Roadmap</div>
+
+        <div class="story-box">
+            <div class="story-title">Month 1-2: Foundation</div>
+            <div class="story-text">
+                Rebuild Instagram posting cadence (2-3x → 6-8x weekly). Launch Instagram Reels. Build content calendar across TikTok, Instagram, Facebook. Launch Snapchat (@junaynah_snapchat) with daily Stories and geofilters. Modernize website with mobile-first experience and online ordering.
+            </div>
+        </div>
+
+        <div class="story-box">
+            <div class="story-title">Month 2-3: Amplification</div>
+            <div class="story-text">
+                Activate content syndication (one post, all platforms). Build influencer partnerships (micro-influencers in Riyadh dining scene). Harness 3,400+ Google reviews in marketing messaging. Expand Snapchat geofilters and exclusive offers.
+            </div>
+        </div>
+
+        <div class="story-box">
+            <div class="story-title">The Strategic Reality</div>
+            <div class="story-text">
+                <strong style="color: var(--gold); font-size: 20px;">You've built the restaurant. You've earned the reputation (4.3★, 3.4K reviews).</strong><br><br>
+                <strong style="color: var(--gold); font-size: 20px;">Now amplify it digitally.</strong><br><br>
+                Every Riyadh dining competitor is one quarter away from stealing your customer base through smarter social strategies. The window for digital dominance is now. Own social platforms. Own the KSA market. Or watch competitors win your audience.
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Digital Presence Audit | Opportunity Analysis | Elite Consultant | April 2026</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
